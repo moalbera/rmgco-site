@@ -62,6 +62,13 @@
   }));
   $$('[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
+  // الضغط على الشعار يرجع لأعلى الصفحة
+  $$('.header__logo').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname);
+  }));
+
   // تمييز القسم الحالي في القائمة
   const links = $$('.nav a[href^="#"]');
   const secObs = new IntersectionObserver(es => es.forEach(e => {
@@ -239,7 +246,8 @@
     addEventListener('scroll', () => requestAnimationFrame(spin), { passive: true }); spin();
   }
 
-  /* ---------- نموذج التواصل (يفتح البريد) ---------- */
+  /* ---------- نموذج التواصل (يرسل على واتساب الشركة) ---------- */
+  const WHATSAPP = '218916891999'; // 0916891999 بالصيغة الدولية
   $('#contactForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target;
@@ -250,10 +258,9 @@
       if (bad) ok = false;
     });
     if (!ok) return;
-    const body = EN
-      ? `Name: ${f.name.value}\nPhone: ${f.phone.value}\nService: ${f.service.value}\n\n${f.message.value}`
-      : `الاسم: ${f.name.value}\nالهاتف: ${f.phone.value}\nالخدمة: ${f.service.value}\n\n${f.message.value}`;
-    const subj = (EN ? 'Website enquiry — ' : 'استفسار من الموقع — ') + f.service.value;
-    location.href = `mailto:info@rmgco.ly?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    const text = EN
+      ? `*Website enquiry — RMGCO*\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}\nService: ${f.service.value}\n\n${f.message.value.trim()}`
+      : `*استفسار من موقع الرواد الحديثة*\nالاسم: ${f.name.value.trim()}\nالهاتف: ${f.phone.value.trim()}\nالخدمة: ${f.service.value}\n\n${f.message.value.trim()}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 })();
