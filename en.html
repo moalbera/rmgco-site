@@ -135,9 +135,9 @@
       <div class="stat reveal"><b class="count" data-to="5">0</b><span>Integrated fields of work</span></div>
       <div class="stat reveal"><b class="count" data-to="3" data-suffix="+">0</b><span>Reference projects delivered</span></div>
       <div class="stat reveal"><b class="count" data-to="2">0</b><span>Libyan cities: Misrata &amp; Benghazi</span></div>
-      <div class="stat ph reveal" data-ph="Placeholder"><b>—</b><span>Engineers &amp; technicians</span></div>
-      <div class="stat ph reveal" data-ph="Placeholder"><b>—</b><span>Machines &amp; equipment</span></div>
-      <div class="stat ph reveal" data-ph="Placeholder"><b>—</b><span>Years of experience</span></div>
+      <div class="stat reveal"><b class="count" data-to="70" data-suffix="+">0</b><span>Engineers &amp; technicians</span></div>
+      <div class="stat reveal"><b class="count" data-to="50" data-suffix="+">0</b><span>Machines &amp; equipment</span></div>
+      <div class="stat reveal"><b class="count" data-to="2">0</b><span>Years of experience</span></div>
     </div>
   </div>
 </section>
@@ -319,7 +319,7 @@
     <div class="section__head section__head--split">
       <div>
         <p class="eyebrow reveal">Our presence in Libya</p>
-        <h2 class="display reveal">From <em>Misrata</em> to <em>Benghazi.</em></h2>
+        <h2 class="display reveal">From <em>Misrata</em> to <em>every city.</em></h2>
       </div>
       <p class="section__note reveal">Our head office is in Misrata, and our projects reach other Libyan cities. Select a city to see its details.</p>
     </div>
@@ -339,7 +339,7 @@
       </div>
 
       <div class="tiles">
-        <article class="tile is-active" data-city="misrata" tabindex="0" role="button" aria-label="Misrata">
+        <article class="tile is-active" data-city="misrata" data-lat="32.37" data-lng="15.09" data-hq="1" data-name="Misrata" data-sub="Head office" tabindex="0" role="button" aria-label="Misrata">
           <img class="tile__photo" src="assets/img/city-misrata.jpg" alt="" loading="lazy">
           <img class="tile__lines" src="assets/img/lines-misrata.png" alt="" loading="lazy">
           <div class="tile__body">
@@ -349,7 +349,7 @@
             <ul class="tile__list"><li>Qasr Ahmed Road</li><li>Misrata International Airport</li></ul>
           </div>
         </article>
-        <article class="tile" data-city="benghazi" tabindex="0" role="button" aria-label="Benghazi">
+        <article class="tile" data-city="benghazi" data-lat="32.12" data-lng="20.07" data-name="Benghazi" data-sub="Completed works" tabindex="0" role="button" aria-label="Benghazi">
           <img class="tile__photo" src="assets/img/city-benghazi.jpg" alt="" loading="lazy">
           <img class="tile__lines" src="assets/img/lines-benghazi.png" alt="" loading="lazy">
           <div class="tile__body">
@@ -357,14 +357,6 @@
             <h3>Benghazi</h3>
             <span class="tile__coord">32.12°N 20.07°E</span>
             <ul class="tile__list"><li>Meraas Company project</li></ul>
-          </div>
-        </article>
-        <article class="tile tile--ph ph" data-ph="Reserved for future cities">
-          <div class="tile__body">
-            <span class="tile__plus" aria-hidden="true"></span>
-            <span class="tile__tag">Coming soon</span>
-            <h3>New city</h3>
-            <p>Add any new project location here in the same style: city map, a landmark photo and the projects delivered there.</p>
           </div>
         </article>
       </div>
@@ -516,6 +508,7 @@
   </div>
 </footer>
 
+<script src="assets/js/content.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

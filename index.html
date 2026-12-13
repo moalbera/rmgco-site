@@ -141,9 +141,9 @@
       <div class="stat reveal"><b class="count" data-to="3" data-suffix="+">0</b><span>مشاريع مرجعية منفّذة</span></div>
       <div class="stat reveal"><b class="count" data-to="2">0</b><span>مدن ليبية: مصراتة وبنغازي</span></div>
       <!-- أرقام مؤقتة: تُعبّأ بعد استلام الأرقام الحقيقية من الشركة -->
-      <div class="stat ph reveal" data-ph="رقم مؤقت"><b>—</b><span>مهندسون وفنيون</span></div>
-      <div class="stat ph reveal" data-ph="رقم مؤقت"><b>—</b><span>آليات ومعدات</span></div>
-      <div class="stat ph reveal" data-ph="رقم مؤقت"><b>—</b><span>سنوات الخبرة</span></div>
+      <div class="stat reveal"><b class="count" data-to="70" data-suffix="+">0</b><span>مهندسون وفنيون</span></div>
+      <div class="stat reveal"><b class="count" data-to="50" data-suffix="+">0</b><span>آليات ومعدات</span></div>
+      <div class="stat reveal"><b class="count" data-to="2">0</b><span>سنوات الخبرة</span></div>
     </div>
   </div>
 </section>
@@ -331,7 +331,7 @@
     <div class="section__head section__head--split">
       <div>
         <p class="eyebrow reveal">حضورنا في ليبيا</p>
-        <h2 class="display reveal">من <em>مصراتة</em> إلى <em>بنغازي.</em></h2>
+        <h2 class="display reveal">من <em>مصراتة</em> إلى <em>باقي المدن.</em></h2>
       </div>
       <p class="section__note reveal">مقرنا الرئيسي في مصراتة، ومشاريعنا تمتد إلى مدن ليبية مختلفة. اضغط على المدينة لعرض تفاصيلها.</p>
     </div>
@@ -351,7 +351,7 @@
       </div>
 
       <div class="tiles">
-        <article class="tile is-active" data-city="misrata" tabindex="0" role="button" aria-label="مصراتة">
+        <article class="tile is-active" data-city="misrata" data-lat="32.37" data-lng="15.09" data-hq="1" data-name="مصراتة" data-sub="المقر الرئيسي" tabindex="0" role="button" aria-label="مصراتة">
           <img class="tile__photo" src="assets/img/city-misrata.jpg" alt="" loading="lazy">
           <img class="tile__lines" src="assets/img/lines-misrata.png" alt="" loading="lazy">
           <div class="tile__body">
@@ -361,7 +361,7 @@
             <ul class="tile__list"><li>طريق قصر أحمد</li><li>مطار مصراتة الدولي</li></ul>
           </div>
         </article>
-        <article class="tile" data-city="benghazi" tabindex="0" role="button" aria-label="بنغازي">
+        <article class="tile" data-city="benghazi" data-lat="32.12" data-lng="20.07" data-name="بنغازي" data-sub="مشاريع منفّذة" tabindex="0" role="button" aria-label="بنغازي">
           <img class="tile__photo" src="assets/img/city-benghazi.jpg" alt="" loading="lazy">
           <img class="tile__lines" src="assets/img/lines-benghazi.png" alt="" loading="lazy">
           <div class="tile__body">
@@ -369,14 +369,6 @@
             <h3>بنغازي</h3>
             <span class="tile__coord" dir="ltr">BENGHAZI · 32.12°N 20.07°E</span>
             <ul class="tile__list"><li>مشروع شركة مراس</li></ul>
-          </div>
-        </article>
-        <article class="tile tile--ph ph" data-ph="مكان مخصّص لمدن قادمة">
-          <div class="tile__body">
-            <span class="tile__plus" aria-hidden="true"></span>
-            <span class="tile__tag">قريباً</span>
-            <h3>مدينة جديدة</h3>
-            <p>يُضاف هنا أي موقع مشروع جديد بنفس الشكل: خريطة المدينة، صورة معلم، والمشاريع المنفذة فيها.</p>
           </div>
         </article>
       </div>
@@ -534,6 +526,7 @@
   </div>
 </footer>
 
+<script src="assets/js/content.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

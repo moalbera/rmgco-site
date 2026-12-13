@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | الرواد الحديثة العالمية</title>
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div class="auth" id="authView" hidden>
+  <main class="auth__card">
+    <img src="../assets/img/logo-h-dark.png" alt="الرواد الحديثة العالمية" class="auth__logo">
+    <div id="authNeedInstall" hidden>
+      <h1>اللوحة مش مركّبة بعد</h1>
+      <p>افتح صفحة التركيب واختار اسم مستخدم وكلمة سر للمدير.</p>
+      <a class="btn" href="install.php">صفحة التركيب</a>
+    </div>
+    <div id="authNoServer" hidden>
+      <h1>لوحة التحكم تخدم على الاستضافة</h1>
+      <p>النسخة هذه مرفوعة على GitHub للعرض فقط، وما فيهاش سيرفر PHP. لوحة التحكم تشتغل بعد رفع الموقع على استضافة LibyanSpider.</p>
+      <a class="btn" href="../">الرجوع للموقع</a>
+    </div>
+    <form id="loginForm" class="form" hidden>
+      <h1>تسجيل الدخول</h1>
+      <label>اسم المستخدم<input name="username" dir="ltr" required autocomplete="username"></label>
+      <label>كلمة السر<input name="password" type="password" dir="ltr" required autocomplete="current-password"></label>
+      <p class="alert" id="loginErr" hidden></p>
+      <button class="btn" type="submit">دخول</button>
+    </form>
+  </main>
+</div>
+
+<!-- اللوحة -->
+<div class="app" id="appView" hidden>
+  <header class="top">
+    <img src="../assets/img/logo-h-light.png" alt="الرواد الحديثة العالمية" class="top__logo">
+    <span class="top__title">لوحة التحكم</span>
+    <span class="top__space"></span>
+    <a class="top__link" href="../" target="_blank" rel="noopener">عرض الموقع ↗</a>
+    <span class="top__user" id="who"></span>
+    <button class="top__link" id="logoutBtn" type="button">خروج</button>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="أقسام اللوحة">
+    <button data-tab="stats" class="is-active">الأرقام</button>
+    <button data-tab="projects">المشاريع</button>
+    <button data-tab="cities">المدن والخريطة</button>
+    <button data-tab="clients">العملاء</button>
+    <button data-tab="gallery">صور الميدان</button>
+    <button data-tab="texts">النصوص</button>
+    <button data-tab="account">كلمة السر</button>
+  </nav>
+
+  <main class="main" id="main"></main>
+</div>
+
+<!-- نافذة التعديل -->
+<dialog class="modal" id="modal">
+  <form method="dialog" class="modal__box" id="modalForm" novalidate>
+    <header class="modal__head">
+      <h2 id="modalTitle"></h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق">✕</button>
+    </header>
+    <div class="modal__body" id="modalBody"></div>
+    <footer class="modal__foot">
+      <p class="alert" id="modalErr" hidden></p>
+      <button type="button" class="btn btn--ghost" data-close>إلغاء</button>
+      <button type="submit" class="btn" id="modalSave">حفظ</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

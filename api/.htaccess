@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config|config\.sample|lib)\.php$|\.json$">
+  Require all denied
+</FilesMatch>

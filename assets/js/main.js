@@ -1,5 +1,5 @@
 /* الرواد الحديثة العالمية — تفاعلات الموقع */
-(() => {
+(async () => {
   // اجعلها false قبل النشر النهائي لإخفاء ملصقات "بيانات مؤقتة"
   const SHOW_PLACEHOLDER_TAGS = true;
 
@@ -75,6 +75,9 @@
     if (e.isIntersecting) links.forEach(l => l.classList.toggle('is-current', l.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => secObs.observe(s));
+
+  // ننتظروا محتوى قاعدة البيانات (لو موجود) قبل تشغيل الحركات
+  if (window.RMG_READY) { try { await window.RMG_READY; } catch (e) { /* نكملوا بالمحتوى الثابت */ } }
 
   /* ---------- ظهور العناصر عند النزول ---------- */
   const revObs = new IntersectionObserver(es => es.forEach(e => {
@@ -157,18 +160,29 @@
   const P = ([lon, lat]) => [((lon - LON0) * K + X0).toFixed(1), ((LAT0 - lat) * K + Y0).toFixed(1)];
   $('#libya').setAttribute('d', 'M' + LIBYA.map(c => P(c).join(',')).join('L') + 'Z');
 
-  const CITIES = [
-    { id: 'misrata', name: EN ? 'Misrata' : 'مصراتة', sub: EN ? 'Head office' : 'المقر الرئيسي', ll: [15.09, 32.37], dx: -14, anchor: 'end' },
-    { id: 'benghazi', name: EN ? 'Benghazi' : 'بنغازي', sub: EN ? 'Completed works' : 'مشاريع منفّذة', ll: [20.07, 32.12], dx: 14, anchor: 'start' },
-    { id: 'future', name: EN ? 'Next site' : 'موقع قادم', sub: '', ll: [14.4, 27.0], dx: 14, anchor: 'start', ph: true }
-  ];
+  // المدن تُقرأ من مربعات المدن في الصفحة (تتعبّى من قاعدة البيانات)
+  const CITIES = $$('.tile[data-city][data-lat]').map(t => ({
+    id: t.dataset.city, name: t.dataset.name || '', sub: t.dataset.sub || '',
+    ll: [Number(t.dataset.lng), Number(t.dataset.lat)], hq: t.dataset.hq === '1',
+  }));
+  const HQ = CITIES.find(c => c.hq) || CITIES[0];
+  CITIES.forEach(c => {
+    const right = HQ && c !== HQ && c.ll[0] >= HQ.ll[0];
+    c.dx = right ? 14 : -14; c.anchor = right ? 'start' : 'end';
+  });
   const NS = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent && parent.appendChild(el); return el; };
   const pins = $('#pins');
   const svg = $('.map__svg');
   mk('text', { x: P([17.3, 34.1])[0], y: P([17.3, 34.1])[1], 'text-anchor': 'middle', fill: 'rgba(255,255,255,.35)', 'font-size': 13, 'font-family': 'Rubik', 'letter-spacing': 2 }, svg).textContent = EN ? 'MEDITERRANEAN SEA' : 'البحر الأبيض المتوسط';
-  const [mx, my] = P(CITIES[0].ll).map(Number), [bx, by] = P(CITIES[1].ll).map(Number);
-  $('#route').setAttribute('d', `M${mx},${my} Q${(mx + bx) / 2},${my + 120} ${bx},${by}`);
+  if (HQ) {
+    const [mx, my] = P(HQ.ll).map(Number);
+    $('#route').setAttribute('d', CITIES.filter(c => c !== HQ).map(c => {
+      const [bx, by] = P(c.ll).map(Number);
+      const bend = Math.min(120, Math.hypot(bx - mx, by - my) * 0.35);
+      return `M${mx},${my} Q${(mx + bx) / 2},${Math.max(my, by) + bend} ${bx},${by}`;
+    }).join(' '));
+  }
   CITIES.forEach(c => {
     const [x, y] = P(c.ll).map(Number);
     const g = mk('g', { class: 'pin' + (c.ph ? ' pin--ph' : ''), 'data-city': c.id, tabindex: c.ph ? -1 : 0, role: c.ph ? 'presentation' : 'button', 'aria-label': c.name }, pins);
@@ -190,7 +204,7 @@
     c.addEventListener('mouseenter', () => setCity(c.dataset.city));
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCity(c.dataset.city); } });
   });
-  setCity('misrata');
+  if (HQ) setCity(HQ.id);
 
   /* ---------- سحب معرض الهوية بالماوس ---------- */
   const rail = $('.identity__rail');

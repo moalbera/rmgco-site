@@ -1,2 +1,7 @@
 ملاحظات.md
 .DS_Store
+api/config.php
+data/*
+!data/.htaccess
+uploads/*
+!uploads/.htaccess

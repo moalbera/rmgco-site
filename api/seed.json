@@ -1,0 +1,62 @@
+{
+  "stats": [
+    {"value": 5,  "suffix": "",  "label_ar": "مجالات عمل متكاملة",      "label_en": "Integrated fields of work"},
+    {"value": 3,  "suffix": "+", "label_ar": "مشاريع مرجعية منفّذة",     "label_en": "Reference projects delivered"},
+    {"value": 2,  "suffix": "",  "label_ar": "مدن ليبية: مصراتة وبنغازي", "label_en": "Libyan cities: Misrata & Benghazi"},
+    {"value": 70, "suffix": "+", "label_ar": "مهندسون وفنيون",           "label_en": "Engineers & technicians"},
+    {"value": 50, "suffix": "+", "label_ar": "آليات ومعدات",             "label_en": "Machines & equipment"},
+    {"value": 2,  "suffix": "",  "label_ar": "سنوات الخبرة",             "label_en": "Years of experience"}
+  ],
+  "projects": [
+    {"title_ar": "مشروع طريق قصر أحمد", "title_en": "Qasr Ahmed Road Project",
+     "category_ar": "الطرق والبنية التحتية", "category_en": "Roads & Infrastructure",
+     "city_ar": "مصراتة، ليبيا", "city_en": "Misrata, Libya",
+     "kind_ar": "طرق ورصف", "kind_en": "Roads & paving", "year": "2026",
+     "desc_ar": "المشاركة في تنفيذ أعمال الطرق والرصف ضمن المشروع في منطقة قصر أحمد بمدينة مصراتة.",
+     "desc_en": "Participation in road and paving works within the project in the Qasr Ahmed area of Misrata.",
+     "image": "assets/img/road-qasr-ahmed.jpg"},
+    {"title_ar": "مشروع شركة مراس", "title_en": "Meraas Company Project",
+     "category_ar": "التشطيبات المعمارية", "category_en": "Architectural Finishing",
+     "city_ar": "بنغازي، ليبيا", "city_en": "Benghazi, Libya",
+     "kind_ar": "رخام وبورسلان", "kind_en": "Marble & porcelain", "year": "2026",
+     "desc_ar": "تنفيذ أعمال تركيبات الرخام والبورسلان ضمن مشروع شركة مراس بمدينة بنغازي.",
+     "desc_en": "Marble and porcelain installation works for the Meraas Company project in Benghazi.",
+     "image": "assets/img/marble-meraas.jpg"},
+    {"title_ar": "مشروع مطار مصراتة الدولي", "title_en": "Misrata International Airport Project",
+     "category_ar": "الطرق والبنية التحتية", "category_en": "Roads & Infrastructure",
+     "city_ar": "مصراتة، ليبيا", "city_en": "Misrata, Libya",
+     "kind_ar": "طرق ورصف", "kind_en": "Roads & paving", "year": "2026",
+     "desc_ar": "المشاركة في تنفيذ أعمال الطرق والرصف ضمن مشروع مطار مصراتة الدولي.",
+     "desc_en": "Participation in road and paving works within the Misrata International Airport project.",
+     "image": "assets/img/airport-roller.jpg"}
+  ],
+  "cities": [
+    {"name_ar": "مصراتة", "name_en": "Misrata", "tag_ar": "المقر الرئيسي", "tag_en": "Head office",
+     "lat": 32.37, "lng": 15.09, "is_hq": 1,
+     "photo": "assets/img/city-misrata.jpg", "streets": "assets/img/lines-misrata.png",
+     "list_ar": "طريق قصر أحمد\nمطار مصراتة الدولي", "list_en": "Qasr Ahmed Road\nMisrata International Airport"},
+    {"name_ar": "بنغازي", "name_en": "Benghazi", "tag_ar": "مشاريع منفّذة", "tag_en": "Completed works",
+     "lat": 32.12, "lng": 20.07, "is_hq": 0,
+     "photo": "assets/img/city-benghazi.jpg", "streets": "assets/img/lines-benghazi.png",
+     "list_ar": "مشروع شركة مراس", "list_en": "Meraas Company project"}
+  ],
+  "clients": [
+    {"name": "مطار مصراتة الدولي", "logo": "assets/img/client-misrata-airport.png"},
+    {"name": "مراس للهندسة والإنشاءات", "logo": "assets/img/client-meraas.png"}
+  ],
+  "gallery": [
+    {"image": "assets/img/mood-worker.jpg",        "caption_ar": "التنفيذ الداخلي",   "caption_en": "Interior works"},
+    {"image": "assets/img/mood-crane.jpg",         "caption_ar": "الهيكل الإنشائي",   "caption_en": "Structural works"},
+    {"image": "assets/img/mood-rebar.jpg",         "caption_ar": "حديد التسليح",      "caption_en": "Reinforcement"},
+    {"image": "assets/img/mood-formwork.jpg",      "caption_ar": "القوالب والأعمدة",  "caption_en": "Formwork & columns"},
+    {"image": "assets/img/mood-helmet-rebar.jpg",  "caption_ar": "السلامة أولاً",     "caption_en": "Safety first"},
+    {"image": "assets/img/mood-blur.jpg",          "caption_ar": "الإشراف الهندسي",   "caption_en": "Engineering supervision"},
+    {"image": "assets/img/mood-stairs.jpg",        "caption_ar": "الأعمال الخرسانية", "caption_en": "Concrete works"}
+  ],
+  "texts": {
+    "projects_note_ar": "مختارات من المشاريع التي شاركنا في تنفيذها في مصراتة وبنغازي.",
+    "projects_note_en": "Selected projects we have helped deliver in Misrata and Benghazi.",
+    "presence_note_ar": "مقرنا الرئيسي في مصراتة، ومشاريعنا تمتد إلى مدن ليبية مختلفة. اضغط على المدينة لعرض تفاصيلها.",
+    "presence_note_en": "Our head office is in Misrata, and our projects reach other Libyan cities. Select a city to see its details."
+  }
+}

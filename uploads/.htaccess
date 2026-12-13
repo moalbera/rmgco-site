@@ -1,0 +1,9 @@
+# مجلد الصور المرفوعة: ممنوع تشغيل أي سكربت هنا
+Options -Indexes -ExecCGI
+<IfModule mod_mime.c>
+  RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht
+  RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht
+</IfModule>
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht|shtml|cgi|pl|py|sh|htaccess)$">
+  Require all denied
+</FilesMatch>
