@@ -54,9 +54,13 @@
 
 <!-- ===== الواجهة (فيديو أبيض وأسود) ===== -->
 <section class="hero" aria-label="الواجهة">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/mood-crane.jpg">
-    <source src="assets/video/hero.mp4" type="video/mp4">
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+    <source data-src="assets/video/hero.mp4" data-src-m="assets/video/hero-m.mp4" type="video/mp4">
   </video>
+  <script>/* يختار فيديو خفيف للموبايل، وبدون فيديو لو الإنترنت ضعيف */
+(function(){var c=navigator.connection||{},slow=c.saveData||/2g/.test(c.effectiveType||''),m=matchMedia('(max-width:900px)').matches||/3g/.test(c.effectiveType||'');
+window.RMG_VIDEO=slow?'none':(m?'m':'d');var v=document.currentScript.previousElementSibling,s=v.querySelector('source');
+if(RMG_VIDEO!=='none'){s.src=RMG_VIDEO==='m'?s.dataset.srcM:s.dataset.src;v.load();}else{v.removeAttribute('autoplay');}})();</script>
   <div class="hero__shade"></div>
   <div class="container hero__content">
     <p class="eyebrow eyebrow--light" data-hero>مقاولات عامة · بنية تحتية · تشطيبات معمارية</p>
@@ -138,7 +142,7 @@
     </div>
     <div class="numbers__grid">
       <div class="stat reveal"><b class="count" data-to="5">0</b><span>مجالات عمل متكاملة</span></div>
-      <div class="stat reveal"><b class="count" data-to="3" data-suffix="+">0</b><span>مشاريع مرجعية منفّذة</span></div>
+      <div class="stat reveal"><b class="count" data-to="4" data-suffix="+">0</b><span>مشاريع مرجعية منفّذة</span></div>
       <div class="stat reveal"><b class="count" data-to="2">0</b><span>مدن ليبية: مصراتة وبنغازي</span></div>
       <!-- أرقام مؤقتة: تُعبّأ بعد استلام الأرقام الحقيقية من الشركة -->
       <div class="stat reveal"><b class="count" data-to="70" data-suffix="+">0</b><span>مهندسون وفنيون</span></div>
@@ -243,7 +247,7 @@
 <!-- ===== فاصل فيديو ===== -->
 <section class="band" aria-label="الدقة في التنفيذ">
   <video class="band__video" autoplay muted loop playsinline preload="none" poster="assets/img/mood-formwork.jpg" data-lazy-video>
-    <source data-src="assets/video/craft.mp4" type="video/mp4">
+    <source data-src="assets/video/craft.mp4" data-src-m="assets/video/craft-m.mp4" type="video/mp4">
   </video>
   <div class="band__shade"></div>
   <div class="container band__content">
@@ -296,6 +300,17 @@
       </div>
     </article>
 
+    <article class="project project--flip reveal">
+      <div class="project__media"><div class="parallax"><img src="assets/img/military-city-bollards.jpg" alt="مانعات مرور أرضية عند بوابة المدينة العسكرية في بنغازي" loading="lazy"></div></div>
+      <div class="project__info">
+        <span class="project__tag">04 · الطرق والبنية التحتية</span>
+        <h3>مشروع المدينة العسكرية</h3>
+        <ul class="meta"><li>بنغازي، ليبيا</li><li>مانعات مرور أرضية</li><li>السنة: 2025</li></ul>
+        <p>توريد وتركيب مانعات مرور أرضية في المدينة العسكرية بمدينة بنغازي.</p>
+        <a class="link-arrow is-soon" href="#" aria-disabled="true">تفاصيل المشروع <i class="arrow"></i></a>
+      </div>
+    </article>
+
     <div class="project-next reveal">
       <p>مشروعك القادم يبدأ <span class="gold-text">بمحادثة.</span></p>
       <a href="#contact" class="btn btn--navy">ابدأ مشروعك معنا</a>
@@ -306,7 +321,7 @@
 <!-- ===== منهجية العمل ===== -->
 <section class="method" id="method">
   <video class="method__video" autoplay muted loop playsinline preload="none" poster="assets/img/road-truck.jpg" data-lazy-video>
-    <source data-src="assets/video/timelapse.mp4" type="video/mp4">
+    <source data-src="assets/video/timelapse.mp4" data-src-m="assets/video/timelapse-m.mp4" type="video/mp4">
   </video>
   <div class="method__shade"></div>
   <div class="container method__content">
@@ -368,7 +383,7 @@
             <span class="tile__tag">مشاريع منفّذة</span>
             <h3>بنغازي</h3>
             <span class="tile__coord" dir="ltr">BENGHAZI · 32.12°N 20.07°E</span>
-            <ul class="tile__list"><li>مشروع شركة مراس</li></ul>
+            <ul class="tile__list"><li>مشروع شركة مراس</li><li>المدينة العسكرية</li></ul>
           </div>
         </article>
       </div>
@@ -441,6 +456,7 @@
   <div class="clients">
     <figure class="client reveal"><img src="assets/img/client-misrata-airport.png" alt="مطار مصراتة الدولي" loading="lazy"></figure>
     <figure class="client reveal"><img src="assets/img/client-meraas.png" alt="مراس للهندسة والإنشاءات" loading="lazy"></figure>
+    <figure class="client reveal"><img src="assets/img/client-armed-forces.png" alt="القيادة العامة للقوات المسلحة" loading="lazy"></figure>
   </div>
 </section>
 
@@ -469,7 +485,6 @@
         <li class="reveal"><span>إدارة المشاريع</span><a href="mailto:pm@rmgco.ly">pm@rmgco.ly</a></li>
         <li class="reveal"><span>المبيعات والتسويق العقاري</span><a href="mailto:sales@rmgco.ly">sales@rmgco.ly</a></li>
         <li class="reveal"><span>العنوان</span><p>شارع طرابلس، مصراتة، ليبيا</p></li>
-        <li class="reveal"><span>المدير التنفيذي</span><p>عبد العزيز عبد الكافي</p></li>
       </ul>
       <div class="social reveal">
         <a href="https://www.facebook.com/share/1CWkGj4N1H/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="صفحة الشركة على فيسبوك">

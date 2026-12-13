@@ -21,7 +21,7 @@
   let started = false;
   const go = () => { if (!started) { started = true; start(); } };
   window.addEventListener('load', () => setTimeout(go, reduce ? 0 : 1300));
-  setTimeout(go, 3500); // احتياط لو تأخر تحميل الفيديو
+  setTimeout(go, 2500); // احتياط لو تأخر التحميل
 
   // كلمات متبدلة أسفل الواجهة
   const tick = $$('.hero__ticker span');
@@ -134,8 +134,9 @@
   const vidObs = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting) {
+      if (window.RMG_VIDEO === 'none') return; // إنترنت ضعيف: نكتفوا بالصورة
       if (!v.dataset.loaded) {
-        v.querySelectorAll('source[data-src]').forEach(s => (s.src = s.dataset.src));
+        v.querySelectorAll('source[data-src]').forEach(s => (s.src = window.RMG_VIDEO === 'm' && s.dataset.srcM ? s.dataset.srcM : s.dataset.src));
         v.load(); v.dataset.loaded = 1;
       }
       v.play().catch(() => {});

@@ -52,9 +52,13 @@
 <main>
 
 <section class="hero" aria-label="Introduction">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/mood-crane.jpg">
-    <source src="assets/video/hero.mp4" type="video/mp4">
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+    <source data-src="assets/video/hero.mp4" data-src-m="assets/video/hero-m.mp4" type="video/mp4">
   </video>
+  <script>/* يختار فيديو خفيف للموبايل، وبدون فيديو لو الإنترنت ضعيف */
+(function(){var c=navigator.connection||{},slow=c.saveData||/2g/.test(c.effectiveType||''),m=matchMedia('(max-width:900px)').matches||/3g/.test(c.effectiveType||'');
+window.RMG_VIDEO=slow?'none':(m?'m':'d');var v=document.currentScript.previousElementSibling,s=v.querySelector('source');
+if(RMG_VIDEO!=='none'){s.src=RMG_VIDEO==='m'?s.dataset.srcM:s.dataset.src;v.load();}else{v.removeAttribute('autoplay');}})();</script>
   <div class="hero__shade"></div>
   <div class="container hero__content">
     <p class="eyebrow eyebrow--light" data-hero>General Contracting · Infrastructure · Architectural Finishing</p>
@@ -133,7 +137,7 @@
     </div>
     <div class="numbers__grid">
       <div class="stat reveal"><b class="count" data-to="5">0</b><span>Integrated fields of work</span></div>
-      <div class="stat reveal"><b class="count" data-to="3" data-suffix="+">0</b><span>Reference projects delivered</span></div>
+      <div class="stat reveal"><b class="count" data-to="4" data-suffix="+">0</b><span>Reference projects delivered</span></div>
       <div class="stat reveal"><b class="count" data-to="2">0</b><span>Libyan cities: Misrata &amp; Benghazi</span></div>
       <div class="stat reveal"><b class="count" data-to="70" data-suffix="+">0</b><span>Engineers &amp; technicians</span></div>
       <div class="stat reveal"><b class="count" data-to="50" data-suffix="+">0</b><span>Machines &amp; equipment</span></div>
@@ -234,7 +238,7 @@
 
 <section class="band" aria-label="Precision in execution">
   <video class="band__video" autoplay muted loop playsinline preload="none" poster="assets/img/mood-formwork.jpg" data-lazy-video>
-    <source data-src="assets/video/craft.mp4" type="video/mp4">
+    <source data-src="assets/video/craft.mp4" data-src-m="assets/video/craft-m.mp4" type="video/mp4">
   </video>
   <div class="band__shade"></div>
   <div class="container band__content">
@@ -286,6 +290,17 @@
       </div>
     </article>
 
+    <article class="project project--flip reveal">
+      <div class="project__media"><div class="parallax"><img src="assets/img/military-city-bollards.jpg" alt="Road blockers at the Military City gate in Benghazi" loading="lazy"></div></div>
+      <div class="project__info">
+        <span class="project__tag">04 · Roads &amp; Infrastructure</span>
+        <h3>Military City Project</h3>
+        <ul class="meta"><li>Benghazi, Libya</li><li>Road blockers (bollards)</li><li>Year: 2025</li></ul>
+        <p>Supply and installation of road blockers (bollards) at the Military City in Benghazi.</p>
+        <a class="link-arrow is-soon" href="#" aria-disabled="true">Project details <i class="arrow"></i></a>
+      </div>
+    </article>
+
     <div class="project-next reveal">
       <p>Your next project starts <span class="gold-text">with a conversation.</span></p>
       <a href="#contact" class="btn btn--navy">Start your project</a>
@@ -295,7 +310,7 @@
 
 <section class="method" id="method">
   <video class="method__video" autoplay muted loop playsinline preload="none" poster="assets/img/road-truck.jpg" data-lazy-video>
-    <source data-src="assets/video/timelapse.mp4" type="video/mp4">
+    <source data-src="assets/video/timelapse.mp4" data-src-m="assets/video/timelapse-m.mp4" type="video/mp4">
   </video>
   <div class="method__shade"></div>
   <div class="container method__content">
@@ -356,7 +371,7 @@
             <span class="tile__tag">Completed works</span>
             <h3>Benghazi</h3>
             <span class="tile__coord">32.12°N 20.07°E</span>
-            <ul class="tile__list"><li>Meraas Company project</li></ul>
+            <ul class="tile__list"><li>Meraas Company project</li><li>Military City</li></ul>
           </div>
         </article>
       </div>
@@ -426,6 +441,7 @@
   <div class="clients">
     <figure class="client reveal"><img src="assets/img/client-misrata-airport.png" alt="Misrata International Airport" loading="lazy"></figure>
     <figure class="client reveal"><img src="assets/img/client-meraas.png" alt="Meraas Engineering &amp; Construction" loading="lazy"></figure>
+    <figure class="client reveal"><img src="assets/img/client-armed-forces.png" alt="General Command of the Armed Forces" loading="lazy"></figure>
   </div>
 </section>
 
@@ -452,7 +468,6 @@
         <li class="reveal"><span>Project management</span><a href="mailto:pm@rmgco.ly">pm@rmgco.ly</a></li>
         <li class="reveal"><span>Sales &amp; real estate</span><a href="mailto:sales@rmgco.ly">sales@rmgco.ly</a></li>
         <li class="reveal"><span>Address</span><p>Tripoli Street, Misrata, Libya</p></li>
-        <li class="reveal"><span>Chief Executive</span><p>Abdulaziz Abdulkafi</p></li>
       </ul>
       <div class="social reveal">
         <a href="https://www.facebook.com/share/1CWkGj4N1H/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Company Facebook page">
